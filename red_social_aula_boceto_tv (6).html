@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La red social del aula · boceto para TV</title>
+<style>
+:root{
+  --surface:#ffffff; --plane:#ececec; --ink:#121212; --ink2:#4a4a4a; --muted:#6b6b6b; --line:#e2e2e2; --peer:#cfd2d8; --desk:#e6e8ec; --track:#efefef;
+  --r0:#2f4fd6; --r1:#6fb3f2; --r2:#f59f00; --r3:#e8590c;
+  --rej:#2f4fd6; --nop:#2f4fd6;
+  --head:Georgia,"Times New Roman","Liberation Serif",serif;
+  --font:system-ui,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--plane);font-family:var(--font);color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--surface);transform-origin:center center;overflow:hidden}
+.scene{position:absolute;inset:0;padding:64px 96px 0;opacity:0;visibility:hidden;transition:opacity .45s ease}
+.scene.on{opacity:1;visibility:visible}
+.scene::before{content:"";position:absolute;left:96px;top:0;width:150px;height:8px;background:var(--ink)}
+h1{font-family:var(--head);font-size:72px;line-height:1.06;font-weight:700;letter-spacing:-.015em;max-width:1720px}
+.sub{font-size:36px;color:var(--ink2);margin-top:14px}
+.foot{position:absolute;left:96px;right:96px;bottom:26px;display:flex;justify-content:space-between;font-size:16px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.sw{display:inline-block;width:30px;height:30px;border-radius:50%;flex:none}
+.c0{background:var(--r0)}.c1{background:var(--r1)}.c2{background:var(--r2)}.c3{background:var(--r3)}
+
+/* 1 */
+.cards{display:grid;grid-template-columns:repeat(4,400px);gap:40px;margin-top:26px}
+.card{text-align:center;border-top:8px solid;padding-top:6px}
+.card.k0{border-color:var(--r0)}.card.k1{border-color:var(--r1)}.card.k2{border-color:var(--r2)}.card.k3{border-color:var(--r3)}
+.card svg{display:block;margin:0 auto}
+.card .num{font-family:var(--head);font-size:150px;font-weight:700;line-height:.95;margin-top:2px}
+.card .w{font-size:30px;color:var(--ink2);margin-top:4px}
+.key{display:flex;justify-content:center;gap:80px;font-size:27px;color:var(--ink2);margin-top:26px;align-items:center}
+.key svg{vertical-align:middle;margin-right:16px}
+
+/* salón */
+.salon{display:flex}
+.salon.solo{justify-content:center}
+.salon.solo .room{margin-left:0}
+.room{width:1100px;height:780px;margin-top:14px;margin-left:-16px;flex:none;overflow:visible}
+.stu{fill:var(--peer);transition:fill .5s ease,opacity .25s}
+.stu .hd,.stu .bd{fill:inherit}
+.stu .dk{fill:var(--desk)}
+.ring{display:none;fill:none;stroke:var(--nop);stroke-width:3.5;stroke-dasharray:7 7}
+.stu.iso .ring{display:block}
+.panel{flex:1;padding-left:56px;padding-top:34px}
+
+/* 2 */
+.hero45{display:inline-flex;align-items:baseline;background:none;border:0;border-radius:22px;padding:2px 22px 8px 0;font-family:var(--font);color:var(--ink);cursor:pointer;transition:background .2s,box-shadow .2s}
+.hero45 .n{font-size:220px;font-weight:800;letter-spacing:-.05em;line-height:.95}
+.hero45 small{font-size:96px;font-weight:700;color:var(--ink2);margin-left:6px}
+.hero45:hover,.hero45.on{background:#e6effd;box-shadow:0 0 0 6px #e6effd}
+.lead{font-size:40px;font-weight:600;line-height:1.15;margin-top:8px}
+.hint{display:inline-block;font-size:19px;color:var(--muted);border:1.5px dashed var(--base,#c9c9c9);border-radius:10px;padding:6px 12px;margin-top:14px}
+.lgt{font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:30px}
+.legend{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.lg{display:flex;align-items:center;gap:18px;padding:8px 14px;border-radius:14px;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left;width:100%;transition:opacity .25s,background .2s}
+.lg b{font-family:var(--head);font-size:56px;font-weight:700;width:48px;line-height:1}
+.lg .v{margin-left:auto;font-size:34px;color:var(--ink2);font-variant-numeric:tabular-nums;font-weight:600}
+.lg:hover,.lg.hl{background:#f3f3f3}
+
+/* 3 y 4 */
+.pan2{flex:1;padding-left:60px;padding-top:50px}
+.rw{margin-bottom:46px}
+.rw .lb{font-size:30px;color:var(--ink2);font-weight:600}
+.rw .nm{font-size:150px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:2px}
+.rw .nm small{font-size:.45em;font-weight:700;color:var(--ink2);margin-left:4px}
+.rw.old .nm{color:var(--muted)}
+.bar{height:34px;background:var(--track);border-radius:6px;margin-top:10px;width:580px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;display:block}
+.ax{display:flex;justify-content:space-between;width:580px;font-size:18px;color:var(--muted);margin-top:6px}
+.diff{display:inline-flex;align-items:center;gap:12px;font-size:36px;font-weight:700;border:2.5px solid var(--ink);border-radius:999px;padding:8px 24px}
+
+/* 5 y 6 */
+#net1{width:1728px;height:800px;margin-top:16px;overflow:visible}
+.wide{width:1728px;height:780px;margin-top:14px;overflow:visible;flex:none}
+#bars{width:1728px;height:720px;margin-top:20px;overflow:visible}
+#qv{width:1728px;height:420px;position:absolute;left:96px;bottom:90px;overflow:visible}
+.lnk{transition:opacity .6s}
+.kid{transition:transform 1.3s cubic-bezier(.45,0,.2,1),fill .7s ease}
+.kid .hd,.kid .bd{fill:inherit}
+.kid .dk{fill:var(--desk)}
+.edesk{fill:#f0f1f4}
+#net1 .nd{cursor:grab}
+#net1 .nd:active{cursor:grabbing}
+#net1 .nd,#net1 line{transition:opacity .25s}
+.pop .lnk{animation:fadein 1s .9s both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.pop .arr{animation:fadein .8s 1.6s both}
+.dot{transform-box:fill-box;transform-origin:center}
+.pop .dot{animation:pop .35s ease-out both}
+.bar5{transform-box:fill-box;transform-origin:bottom}
+.pop .bar5{animation:grow .7s ease-out both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+#grp{width:1728px;height:770px;margin-top:-50px;overflow:visible}
+.cl{transform-box:fill-box;transform-origin:center}
+.pop .cl{animation:pop .5s ease-out both}
+#pin6{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+
+/* chrome */
+#tip{position:fixed;z-index:20;pointer-events:none;background:#121212;color:#fff;padding:9px 13px;border-radius:9px;font-size:15px;line-height:1.35;max-width:320px;opacity:0;transition:opacity .1s}
+#chrome{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.95);border:1px solid #d6d6d6;border-radius:14px;padding:6px 8px;z-index:10;transition:opacity .3s;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#chrome.hide{opacity:0;pointer-events:none}
+#chrome button{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-radius:9px;padding:7px 11px;cursor:pointer}
+#chrome button:hover{background:rgba(0,0,0,.07)}
+#chrome .dotnav{display:flex;gap:2px}
+#chrome .dotnav button{width:30px;padding:7px 0;text-align:center;color:var(--muted)}
+#chrome .dotnav button.on{color:#000;font-weight:700;background:rgba(0,0,0,.09)}
+.sep{width:1px;height:20px;background:#d6d6d6;margin:0 4px}
+body.clean #chrome{display:none}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}.stu{transition:none}#pin6{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Introducción -->
+<section class="scene" data-t="Introducción">
+  <h1>Reciprocidad: cuando dos alumnos se eligen entre sí</h1>
+  <svg id="net1" viewBox="0 0 1728 800" role="img" aria-label="Red de alumnos: los que se eligen entre sí quedan unidos; los alumnos con más vínculos recíprocos tienen colores cálidos y los aislados, colores fríos."></svg>
+  <div class="foot"><span>Fuente: Francisco Zatarain, Estudio transversal en secundaria</span><span>1 / 6</span></div>
+</section>
+
+<!-- 2 · Salón: reciprocidades -->
+<section class="scene" data-t="Salón: reciprocidades">
+  <h1>Casi la mitad de los alumnos tiene menos de un amigo</h1>
+  <p class="sub">Salón ilustrativo de 40 alumnos</p>
+  <div class="salon">
+    <svg id="room2" class="room" viewBox="0 0 1100 780" role="img" aria-label="Salón de 40 alumnos coloreados según reciprocidades: 8 con cero, 10 con una, 13 con dos y 9 con tres."></svg>
+    <div class="panel">
+      <button class="hero45" id="h45" aria-pressed="false"><span class="n">45</span><small>%</small></button>
+      <p class="lead">tiene 0-1 amistad recíproca</p>
+      <div class="lgt">Reciprocidades por alumno</div>
+      <div class="legend" id="legend2"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Fuente: Francisco Zatarain, Estudio transversal en secundaria</span><span>2 / 6</span></div>
+</section>
+
+<!-- 3 · Rechazo -->
+<section class="scene" data-t="Salón: rechazo">
+  <h1>1 de cada 8 es rechazado por más del 30% del salón</h1>
+  <p class="sub">Salón ilustrativo de 40 alumnos</p>
+  <div class="salon solo">
+    <svg id="room3" class="wide" viewBox="0 0 1728 780" role="img" aria-label="Salón de 35 alumnos a la izquierda; 5 alumnos rechazados, solos y con cara triste, a la derecha."></svg>
+  </div>
+  <div class="foot"><span>Fuente: Francisco Zatarain, Estudio transversal en secundaria</span><span>3 / 6</span></div>
+</section>
+
+<!-- 4 · Sin elección positiva -->
+<section class="scene" data-t="Salón: sin elección positiva">
+  <h1 style="font-size:64px">8.8% de los alumnos no es elegido por nadie como su amigo</h1>
+  <p class="sub">Salón ilustrativo de 40 alumnos</p>
+  <div class="salon solo">
+    <svg id="room4" class="room" viewBox="0 0 1100 780" role="img" aria-label="Salón de 40 alumnos conectados en red; 4 alumnos azules quedan completamente aislados, sin ninguna elección."></svg>
+  </div>
+  <div class="foot"><span>8.8% = 315 / 3,564, cálculo propio · Fuente: Francisco Zatarain, Estudio transversal en secundaria</span><span>4 / 6</span></div>
+</section>
+
+<!-- 5 · Tamaño de los grupos -->
+<section class="scene" data-t="Tamaño de los grupos">
+  <h1>Los grupos de amigos pasaron de 4.3 a 1.59 niños</h1>
+  <svg id="bars" viewBox="0 0 1728 720" role="img" aria-label="Antes, los grupos eran en promedio de 4.3 niños; ahora son de 1.59."></svg>
+  <div class="foot"><span>Fuente: Francisco Zatarain, Estudio transversal en secundaria</span><span>5 / 6</span></div>
+</section>
+
+<!-- 6 · Pregunta -->
+<section class="scene" data-t="¿Qué pasa con la confianza?">
+  <h1 style="font-size:150px;line-height:1.02;margin-top:90px;max-width:1500px">¿Qué está pasando con la confianza?</h1>
+  <svg id="qv" viewBox="0 0 1728 420" role="img" aria-label="Dos alumnos unidos, luego un vínculo que se rompe y al final dos alumnos separados."></svg>
+  <div class="foot"><span></span><span>6 / 6</span></div>
+</section>
+
+</div>
+
+<div id="tip"></div>
+<nav id="chrome" aria-label="Navegación">
+  <button id="prev" title="Anterior (←)">←</button>
+  <div class="dotnav" id="dotnav"></div>
+  <button id="next" title="Siguiente (→)">→</button>
+  <span class="sep"></span>
+  <button id="replay" title="Repetir animación (R)">Repetir</button>
+  <button id="fs" title="Pantalla completa (F)">Pantalla completa</button>
+</nav>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P=new URLSearchParams(location.search);
+const STATIC=P.has('static'); if(P.has('clean')||STATIC) document.body.classList.add('clean');
+const REDUCE=STATIC||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>n.toLocaleString('en-US');
+const NAMES=['Cero reciprocidades','Una reciprocidad','Dos reciprocidades','Tres reciprocidades'];
+const G25=[{n:702,p:19.7},{n:900,p:25.3},{n:1134,p:31.8},{n:828,p:23.2}];
+
+/* escala del escenario */
+const stage=$('#stage');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* tooltip */
+const tip=$('#tip');
+function showTip(html,e){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+tip.offsetHeight>innerHeight-8)y=e.clientY-tip.offsetHeight-16;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.opacity=0;}
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(t.dataset.tip,e);else hideTip();});
+
+/* ícono de persona (para nodos) */
+function person(cx,cy,s,fill,extra=''){
+  return `<g transform="translate(${cx},${cy}) scale(${s})" ${extra}><circle cx="0" cy="-19" r="13" fill="${fill}"/><path d="M-22 14 C-22 -5 -11 -8 0 -8 C11 -8 22 -5 22 14 Z" fill="${fill}"/></g>`;
+}
+
+/* salón: 40 alumnos (8 × 5) */
+function rng(seed){return()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;}
+function shuffled(a,seed){const r=rng(seed),b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function buildRoom(svg,assign,seed){
+  const order=shuffled(assign,seed); let h='';
+  order.forEach((k,i)=>{
+    const col=i%8,row=Math.floor(i/8),x=62+col*137,y=110+row*150;
+    h+=`<g class="stu${k.iso?' iso':''}" data-k="${k.key}" data-final="${k.fill}" transform="translate(${x},${y})" data-tip="${k.tip}">`+
+       `<circle class="ring" cx="0" cy="-8" r="64"/>`+
+       `<circle class="hd" cx="0" cy="-32" r="17"/>`+
+       `<path class="bd" d="M-29 16 C-29 -8 -15 -14 0 -14 C15 -14 29 -8 29 16 Z"/>`+
+       `<rect class="dk" x="-40" y="10" width="80" height="14" rx="6"/></g>`;
+  });
+  svg.innerHTML=h;
+}
+function revealRoom(svg){
+  const cs=$$('.stu',svg);
+  cs.forEach(c=>{c.style.transition='none';c.style.transitionDelay='0ms';c.style.fill='var(--peer)';});
+  void svg.getBoundingClientRect();
+  cs.forEach((c,i)=>{ if(REDUCE){c.style.fill=c.dataset.final;return;} c.style.transition='';c.style.transitionDelay=(250+i*50)+'ms';c.style.fill=c.dataset.final; });
+}
+{ const a=[];[8,10,13,9].forEach((n,g)=>{for(let k=0;k<n;k++)a.push({key:g,fill:`var(--r${g})`,tip:`<b>${NAMES[g]}</b><br>${G25[g].p}% de los alumnos (${fmt(G25[g].n)})`});}); buildRoom($('#room2'),a,11); }
+/* color cálido (con amigos) y frío (sin amigos) */
+const WARM=['var(--r2)','var(--r3)','#ffc233'];
+function face(v){
+  const W='#fff', st=`stroke="${W}" stroke-width="2.2" stroke-linecap="round" fill="none"`;
+  const tear=(x)=>`<path d="M${x} -30 q-3.2 6 0 8.2 q3.2 -2.2 0 -8.2z" fill="#bfe3ff"/>`;
+  const eyes=`<circle cx="-6" cy="-35" r="2.5" fill="${W}"/><circle cx="6" cy="-35" r="2.5" fill="${W}"/>`;
+  const closed=`<path d="M-9.5 -35 Q-6 -31.5 -2.5 -35 M2.5 -35 Q6 -31.5 9.5 -35" ${st}/>`;
+  const brows=`<path d="M-10.5 -41 L-3.5 -44.5 M10.5 -41 L3.5 -44.5" ${st}/>`;
+  const frown=`<path d="M-6.5 -23.5 Q0 -30 6.5 -23.5" ${st}/>`;
+  return [
+    brows+eyes+frown,
+    brows+eyes+frown+tear(-8)+tear(8),
+    closed+`<path d="M-5 -24 Q0 -27.5 5 -24" ${st}/>`,
+    brows+`<circle cx="-6" cy="-35" r="3.2" fill="${W}"/><circle cx="6" cy="-35" r="3.2" fill="${W}"/>`+`<path d="M-7 -24 q3.5 -3.5 7 0 t7 0" ${st}/>`,
+    closed+`<ellipse cx="0" cy="-23.5" rx="3.6" ry="4.6" fill="${W}"/>`+tear(-9)+tear(9)
+  ][v];
+}
+function seat(x,y,sc,rot,key,fill,tip,extra=''){
+  return `<g class="stu" data-k="${key}" data-final="${fill}" transform="translate(${x},${y}) scale(${sc}) rotate(${rot})" data-tip="${tip}">`+
+    `<circle class="hd" cx="0" cy="-32" r="17"/><path class="bd" d="M-29 16 C-29 -8 -15 -14 0 -14 C15 -14 29 -8 29 16 Z"/><rect class="dk" x="-40" y="10" width="80" height="14" rx="6"/>${extra}</g>`;
+}
+/* escena 3: todos en el salón; los 5 se iluminan en frío y son expulsados uno a uno */
+const REJ=[2,13,17,30,35], AWAY=[[1330,250,-5],[1610,200,6],[1460,440,-4],[1650,540,5],[1350,640,-6]];
+let expelT=[];
+{
+  const r=rng(7); let h='';
+  const home=i=>[62+(i%8)*137,110+Math.floor(i/8)*150];
+  for(let i=0;i<40;i++){const p=home(i); h+=`<rect class="edesk" x="-40" y="10" width="80" height="14" rx="6" transform="translate(${p[0]},${p[1]})"/>`;}
+  for(let i=0;i<40;i++){const p=home(i), j=REJ.indexOf(i), w=WARM[Math.floor(r()*3)];
+    const hm=`translate(${p[0]}px,${p[1]}px) scale(1) rotate(0deg)`;
+    h+=`<g class="kid" data-j="${j}" data-warm="${w}" data-home="${hm}" style="fill:${w};transform:${hm}" data-tip="${j>=0?'<b>Rechazo elevado</b><br>12.6% de los alumnos (450)':'Resto del salón'}">`+
+       `<circle class="hd" cx="0" cy="-32" r="17"/><path class="bd" d="M-29 16 C-29 -8 -15 -14 0 -14 C15 -14 29 -8 29 16 Z"/>`+
+       (j>=0?`<rect class="dk" x="-40" y="10" width="80" height="14" rx="6"/><g class="fc" style="opacity:0;transition:opacity .6s">${face(j)}</g>`:'')+`</g>`;}
+  $('#room3').innerHTML=h;
+}
+function expel(k,instant){
+  const j=+k.dataset.j, A=AWAY[j];
+  if(instant){k.style.transition='none';}
+  k.style.fill='var(--rej)'; k.querySelector('.fc').style.opacity=1;
+}
+function awayT(j){const A=AWAY[j];return `translate(${A[0]}px,${A[1]}px) scale(1.9) rotate(${A[2]}deg)`;}
+function playExpel(){
+  expelT.forEach(clearTimeout); expelT=[];
+  const svg=$('#room3'), kids=$$('.kid',svg);
+  kids.forEach(k=>{k.style.transition='none';k.style.transform=k.dataset.home;k.style.fill=k.dataset.warm;const f=k.querySelector('.fc');if(f){f.style.transition='none';f.style.opacity=0;}});
+  void svg.getBoundingClientRect();
+  kids.forEach(k=>{k.style.transition='';const f=k.querySelector('.fc');if(f)f.style.transition='opacity .6s';});
+  const rej=kids.filter(k=>+k.dataset.j>=0).sort((a,b)=>a.dataset.j-b.dataset.j);
+  rej.forEach((k,n)=>{
+    const j=+k.dataset.j;
+    if(REDUCE){k.style.transition='none';k.style.fill='var(--rej)';k.querySelector('.fc').style.opacity=1;k.style.transform=awayT(j);return;}
+    expelT.push(setTimeout(()=>{k.style.fill='var(--rej)';k.querySelector('.fc').style.opacity=1;},900+n*1600));
+    expelT.push(setTimeout(()=>{k.style.transform=awayT(j);},1700+n*1600));
+  });
+}
+
+/* escena 4: todo el salón es una red; 4 alumnos quedan sin vínculos */
+{
+  const r=rng(23), ISO=new Set([10,13,27,30]); // (col,fila): (2,1) (5,1) (3,3) (6,3)
+  const pos=i=>[62+(i%8)*137,110+Math.floor(i/8)*150];
+  let links='',h='';
+  for(let i=0;i<40;i++){ if(ISO.has(i))continue; const c=i%8,rw=Math.floor(i/8);
+    const nb=[]; if(c<7)nb.push(i+1); if(rw<4)nb.push(i+8); if(c<7&&rw<4&&(c+rw)%2===0)nb.push(i+9); if(c>0&&rw<4&&(c+rw)%2===1)nb.push(i+7);
+    nb.forEach(j=>{ if(ISO.has(j))return; const a=pos(i),b=pos(j); links+=`<line x1="${a[0]}" y1="${a[1]-8}" x2="${b[0]}" y2="${b[1]-8}"/>`; });
+  }
+  h+=`<g class="lnk" stroke="#f0a53a" stroke-width="6" stroke-linecap="round" opacity=".55">${links}</g>`;
+  for(let i=0;i<40;i++){const p=pos(i), iso=ISO.has(i);
+    h+=iso?seat(p[0],p[1],1,0,'nop','var(--nop)','<b>Nadie lo elige</b><br>8.8% de los alumnos (315)','<circle class="ring" cx="0" cy="-8" r="64" style="display:block"/>')
+          :seat(p[0],p[1],1,0,'rest',WARM[Math.floor(r()*3)],'Elegido por al menos un compañero');}
+  $('#room4').innerHTML=h;
+}
+
+/* escena 2: leyenda 0–3, selección del 45% */
+$('#legend2').innerHTML=G25.map((d,g)=>`<button class="lg" data-g="${g}"><span class="sw c${g}"></span><b>${g}</b><span class="v">${d.p}%</span></button>`).join('');
+let lock45=false, hoverG=null;
+function applyHL(){
+  const on=hoverG!==null?[hoverG]:lock45?[0,1]:null;
+  $$('#room2 .stu').forEach(c=>c.style.opacity=(!on||on.includes(+c.dataset.k))?1:.14);
+  $$('#legend2 .lg').forEach(b=>{const g=+b.dataset.g,ok=!on||on.includes(g);b.style.opacity=ok?1:.28;b.classList.toggle('hl',!!on&&ok&&hoverG!==null);});
+  $('#h45').classList.toggle('on',lock45); $('#h45').setAttribute('aria-pressed',lock45);
+}
+$('#h45').addEventListener('click',()=>{lock45=!lock45;applyHL();});
+$$('#legend2 .lg').forEach(b=>{b.addEventListener('mouseenter',()=>{hoverG=+b.dataset.g;applyHL();});b.addEventListener('mouseleave',()=>{hoverG=null;applyHL();});});
+$('#room2').addEventListener('mouseover',e=>{const c=e.target.closest('.stu');if(c){hoverG=+c.dataset.k;applyHL();}});
+$('#room2').addEventListener('mouseleave',()=>{hoverG=null;applyHL();});
+
+/* escena 1: red explorable (física); arrastra a un alumno y su grupo lo sigue */
+const NET={W:1180,H:780,nodes:[],edges:[],arrows:[],raf:0,drag:null,hover:null,alpha:1,t:0};
+{
+  const r=rng(41), tgt=[12,15,18,15]; let stubs=[];
+  const n=tgt.reduce((a,b)=>a+b,0);
+  let id=0; tgt.forEach((c,d)=>{for(let k=0;k<c;k++){NET.nodes.push({i:id,d:0,x:0,y:0,vx:0,vy:0});for(let q=0;q<d;q++)stubs.push(id);id++;}});
+  const has=new Set(); stubs=shuffled(stubs,99);
+  for(let k=0;k+1<stubs.length;k+=2){let a=stubs[k],b=stubs[k+1];
+    if(a===b||has.has(a+'-'+b)){ // reintentar con otro stub
+      let ok=false; for(let m=k+2;m<stubs.length;m++){const c=stubs[m]; if(c!==a&&!has.has(a+'-'+c)&&!has.has(c+'-'+a)){stubs[k+1]=c;stubs[m]=b;b=c;ok=true;break;}} if(!ok)continue;}
+    has.add(a+'-'+b);has.add(b+'-'+a);NET.edges.push([a,b]);}
+  NET.edges.forEach(e=>{NET.nodes[e[0]].d++;NET.nodes[e[1]].d++;});
+  NET.nodes.forEach(nd=>{nd.d=Math.min(nd.d,3);nd.nb=new Set();});
+  NET.edges.forEach(e=>{NET.nodes[e[0]].nb.add(e[1]);NET.nodes[e[1]].nb.add(e[0]);});
+  const conn=NET.nodes.filter(x=>x.nb.size>0);
+  let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker></defs><g id="nl" stroke="#222" stroke-width="5" stroke-linecap="round" opacity=".85">`+NET.edges.map(()=>`<line/>`).join('')+`</g><g id="na" stroke="#8a8f98" stroke-width="3.5" stroke-dasharray="9 8" stroke-linecap="round">`+NET.arrows.map(()=>`<line marker-end="url(#ah)"/>`).join('')+`</g><g id="nn">`+
+    NET.nodes.map(nd=>`<g class="nd" data-i="${nd.i}" data-tip="<b>${NAMES[nd.d]}</b>">${person(0,12,1.25,`var(--r${nd.d})`)}<circle r="34" cy="-6" fill="transparent"/></g>`).join('')+`</g>`;
+  h+=`<text x="1250" y="70" font-size="24" font-weight="600" letter-spacing="3" fill="#6b6b6b" font-family="var(--font)">RECIPROCIDADES POR ALUMNO</text>`;
+  [0,1,2,3].forEach(g=>{const y=100+g*125;
+    h+=`<g>${person(1300,y+62,1.5,`var(--r${g})`)}<text x="1385" y="${y+88}" font-size="90" font-weight="700" fill="#121212" font-family="var(--head)">${g}</text></g>`;});
+  h+=`<line x1="1250" y1="672" x2="1330" y2="672" stroke="#222" stroke-width="8" stroke-linecap="round"/><text x="1352" y="684" font-size="30" fill="#4a4a4a" font-family="var(--font)">Se eligen entre sí</text>`;
+  $('#net1').innerHTML=h;
+  NET.gl=$$('#nl line'); NET.ga=$$('#na line'); NET.gn=$$('#nn .nd');
+}
+function netReset(){const r=rng(5);NET.nodes.forEach(n=>{n.x=NET.W/2+(r()-.5)*60;n.y=NET.H/2+(r()-.5)*60;n.vx=n.vy=0;});NET.alpha=1;}
+function netTick(){
+  const N=NET.nodes,a=NET.alpha;
+  for(let i=0;i<N.length;i++){const p=N[i];
+    for(let j=i+1;j<N.length;j++){const q=N[j];let dx=p.x-q.x,dy=p.y-q.y,d2=dx*dx+dy*dy+.01;if(d2>160000)continue;const d=Math.sqrt(d2),f=6500/d2;dx/=d;dy/=d;p.vx+=dx*f;p.vy+=dy*f;q.vx-=dx*f;q.vy-=dy*f;}
+    p.vx+=(NET.W/2-p.x)*.0018; p.vy+=(NET.H/2-p.y)*.0018;
+  }
+  NET.edges.forEach(e=>{const p=N[e[0]],q=N[e[1]];let dx=q.x-p.x,dy=q.y-p.y;const d=Math.hypot(dx,dy)||1,f=(d-80)*.05;dx/=d;dy/=d;p.vx+=dx*f;p.vy+=dy*f;q.vx-=dx*f;q.vy-=dy*f;});
+  N.forEach(p=>{ if(NET.drag===p){p.vx=p.vy=0;return;} p.vx*=.82;p.vy*=.82;const sp=Math.hypot(p.vx,p.vy);if(sp>14){p.vx*=14/sp;p.vy*=14/sp;}p.x+=p.vx*Math.min(1,a+.25);p.y+=p.vy*Math.min(1,a+.25);
+    p.x=Math.max(50,Math.min(NET.W-50,p.x));p.y=Math.max(80,Math.min(NET.H-40,p.y));});
+  NET.alpha=Math.max(.05,NET.alpha*.992);
+}
+function netRender(){
+  NET.gn.forEach((g,i)=>{const n=NET.nodes[i];g.setAttribute('transform',`translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);});
+  NET.edges.forEach((e,k)=>{const a=NET.nodes[e[0]],b=NET.nodes[e[1]],l=NET.gl[k];l.setAttribute('x1',a.x);l.setAttribute('y1',a.y-8);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y-8);});
+  NET.arrows.forEach((e,k)=>{const a=NET.nodes[e[0]],b=NET.nodes[e[1]],l=NET.ga[k];let dx=b.x-a.x,dy=b.y-a.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
+    l.setAttribute('x1',a.x+dx*34);l.setAttribute('y1',a.y-8+dy*34);l.setAttribute('x2',b.x-dx*40);l.setAttribute('y2',b.y-8-dy*40);});
+}
+function netHL(){
+  const h=NET.hover;
+  NET.gn.forEach((g,i)=>{g.style.opacity=h===null||i===h||NET.nodes[h].nb.has(i)?1:.14;});
+  NET.edges.forEach((e,k)=>{const on=h===null||e[0]===h||e[1]===h;NET.gl[k].style.opacity=on?1:.06;NET.gl[k].style.strokeWidth=h!==null&&on?9:'';});
+  NET.ga.forEach((l,k)=>{const e=NET.arrows[k];l.style.opacity=h===null||e[0]===h||e[1]===h?1:.06;});
+}
+function netLoop(){ if(cur!==0){NET.raf=0;return;} netTick();netRender(); NET.raf=requestAnimationFrame(netLoop); }
+function netStart(){
+  cancelAnimationFrame(NET.raf); NET.raf=0; netReset(); NET.hover=null; netHL();
+  if(REDUCE){for(let k=0;k<700;k++)netTick();netRender();return;}
+  NET.raf=requestAnimationFrame(netLoop);
+}
+{
+  const svg=$('#net1'); const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());};
+  svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.nd');if(!g)return;NET.drag=NET.nodes[+g.dataset.i];NET.alpha=.8;svg.setPointerCapture(e.pointerId);NET.hover=NET.drag.i;netHL();e.preventDefault();});
+  svg.addEventListener('pointermove',e=>{if(NET.drag){const p=pt(e);NET.drag.x=Math.max(40,Math.min(NET.W-40,p.x));NET.drag.y=Math.max(70,Math.min(NET.H-30,p.y));NET.alpha=Math.max(NET.alpha,.5);}});
+  const up=()=>{NET.drag=null;};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  svg.addEventListener('mouseover',e=>{const g=e.target.closest('.nd');if(g&&!NET.drag){NET.hover=+g.dataset.i;netHL();}});
+  svg.addEventListener('mouseout',e=>{if(NET.drag)return;const g=e.target.closest('.nd');if(g){NET.hover=null;netHL();}});
+}
+/* escena 5: dos barras */
+{
+  const F='var(--font)', base=640, K=92, bw=400, xs=[300,1028], v=[4.3,1.59], cols=['var(--r3)','var(--r0)'], labs=['Antes','Ahora'], sub=['(periodo por definir)','2025–26'];
+  let h='';
+  h+=`<line x1="${xs[0]+bw}" y1="${base-v[0]*K}" x2="${xs[1]}" y2="${base-v[0]*K}" stroke="#c9ccd3" stroke-width="3" stroke-dasharray="10 10"/>`;
+  v.forEach((x,i)=>{const ht=x*K, X=xs[i];
+    h+=`<rect class="bar5" style="animation-delay:${(i*0.5).toFixed(2)}s" x="${X}" y="${base-ht}" width="${bw}" height="${ht}" rx="10" fill="${cols[i]}" data-tip="<b>${labs[i]}</b><br>${x} niños en promedio"/>`+
+       `<text x="${X+bw/2}" y="${base-ht-24}" font-size="170" font-weight="800" text-anchor="middle" fill="#121212" font-family="${F}" letter-spacing="-5">${x}</text>`+
+       `<text x="${X+bw/2}" y="${base+68}" font-size="60" font-weight="700" text-anchor="middle" fill="#121212" font-family="var(--head)">${labs[i]}</text>`+
+       `<text x="${X+bw/2}" y="${base+108}" font-size="30" text-anchor="middle" fill="#6b6b6b" font-family="${F}">${sub[i]}</text>`;});
+  h+=`<text x="${(xs[0]+xs[1]+bw)/2}" y="${base-v[0]*K+60}" font-size="30" text-anchor="middle" fill="#6b6b6b" font-family="${F}">niños en promedio</text>`;
+  $('#bars').innerHTML=h;
+}
+/* escena 6: la pregunta */
+{
+  const pr=(x,y,c)=>person(x,y,2.8,c), Y=262, st='stroke-width="14" stroke-linecap="round"';
+  let h=`<g class="cl" style="animation-delay:.2s"><line x1="270" y1="${Y}" x2="420" y2="${Y}" stroke="var(--r2)" ${st}/>${pr(220,250,'var(--r2)')}${pr(470,250,'var(--r3)')}</g>`+
+    `<g class="cl" style="animation-delay:.9s"><line x1="760" y1="${Y}" x2="815" y2="${Y}" stroke="var(--r2)" ${st}/><line x1="885" y1="${Y}" x2="940" y2="${Y}" stroke="var(--r1)" ${st}/>`+
+    `<path d="M840 228 L862 262 L844 280 L870 314" stroke="#121212" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${pr(690,250,'var(--r2)')}${pr(1010,250,'var(--r1)')}</g>`+
+    `<g class="cl" style="animation-delay:1.6s">${pr(1240,250,'var(--r0)')}${pr(1580,250,'var(--r0)')}<text x="1410" y="290" font-size="150" font-weight="700" text-anchor="middle" fill="#c9ccd3" font-family="var(--head)">?</text></g>`;
+  $('#qv').innerHTML=h;
+}
+function playPop(sel){const s=$(sel);s.classList.remove('pop');void s.getBoundingClientRect();if(!REDUCE)s.classList.add('pop');}
+
+/* navegación */
+const scenes=$$('.scene'); let cur=-1;
+$('#dotnav').innerHTML=scenes.map((s,i)=>`<button data-i="${i}" title="${s.dataset.t}">${i+1}</button>`).join('');
+function enter(i){
+  if(i===0)netStart();
+  if(i===1){revealRoom($('#room2'));lock45=P.has('sel');hoverG=null;applyHL();}
+  if(i===2)playExpel(); if(i===3){revealRoom($('#room4'));playPop('#room4');} if(i===4)playPop('#bars'); if(i===5)playPop('#qv');
+}
+function go(i,push=true){
+  i=Math.max(0,Math.min(scenes.length-1,i)); if(i===cur)return;
+  cur=i; scenes.forEach((s,k)=>s.classList.toggle('on',k===i));
+  $$('#dotnav button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  if(push){try{history.replaceState(null,'','#escena-'+(i+1));}catch(e){}} hideTip(); enter(i);
+}
+const fromHash=()=>(parseInt((location.hash||'').replace(/\D/g,''))||1)-1;
+$('#prev').onclick=()=>go(cur-1); $('#next').onclick=()=>go(cur+1);
+$('#dotnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);});
+$('#replay').onclick=()=>{const i=cur;cur=-1;go(i,false);};
+function toggleFS(){try{if(document.fullscreenElement){document.exitFullscreen();}else{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{});}}catch(e){}}
+$('#fs').onclick=toggleFS;
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' ')go(cur+1); else if(k==='ArrowLeft'||k==='PageUp')go(cur-1);
+  else if(k==='Home')go(0); else if(k==='End')go(scenes.length-1);
+  else if(/^[1-6]$/.test(k))go(+k-1);
+  else if(k==='f'||k==='F')toggleFS(); else if(k==='r'||k==='R')$('#replay').click();
+  if(k===' ')e.preventDefault();
+});
+let idle; const chrome=$('#chrome');
+function wake(){chrome.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>{if(document.fullscreenElement)chrome.classList.add('hide');},2500);}
+addEventListener('mousemove',wake); document.addEventListener('fullscreenchange',wake);
+go(fromHash(),false);
+addEventListener('hashchange',()=>go(fromHash(),false));
+</script>
+</body>
+</html>
